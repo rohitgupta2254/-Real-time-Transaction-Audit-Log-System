@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+        name="description"
+        content="Real-time Transaction & Audit Log System - A secure platform for peer-to-peer fund transfers with immutable audit logging"
+    />
+    <meta
+        name="keywords"
+        content="transaction, banking, fund transfer, audit log, secure payments"
+    />
+    <meta name="author" content="Transaction System Team" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://transaction-system.example.com/" />
+    <meta property="og:title" content="Transaction System - Secure Fund Transfers" />
+    <meta property="og:description" content="Real-time Transaction & Audit Log System with secure peer-to-peer transfers" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://transaction-system.example.com/" />
+    <meta property="twitter:title" content="Transaction System - Secure Fund Transfers" />
+    <meta property="twitter:description" content="Real-time Transaction & Audit Log System with secure peer-to-peer transfers" />
+    <meta property="twitter:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <title>Transaction System - Secure Fund Transfers</title>
+    
+    <!-- iOS meta tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Transaction System">
+    
+    <!-- Android meta tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Transaction System">
+    
+    <!-- Windows meta tags -->
+    <meta name="msapplication-TileColor" content="#3b82f6">
+    <meta name="msapplication-TileImage" content="%PUBLIC_URL%/mstile-144x144.png">
+    
+    <style>
+        /* Critical CSS for initial loading */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow-x: hidden;
+        }
+        
+        #root {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Loading screen styles */
+        .app-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+        
+        .loading-text {
+            font-size: 18px;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+        
+        .loading-subtext {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 10px;
+            max-width: 300px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Fade in animation */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Progressive enhancement for browsers with JavaScript disabled */
+        .no-script {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            z-index: 9999;
+        }
+        
+        .no-script h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .no-script p {
+            margin-bottom: 15px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        
+        .no-script-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Content for users without JavaScript -->
+    <noscript>
+        <div class="no-script">
+            <div class="no-script-icon">🚫</div>
+            <h1>JavaScript Required</h1>
+            <p>This application requires JavaScript to function properly. Please enable JavaScript in your browser settings to continue.</p>
+            <p>The Transaction System is a modern web application that relies on JavaScript for its core functionality including secure authentication, real-time updates, and interactive features.</p>
+            <p style="margin-top: 20px; font-size: 12px; opacity: 0.7;">
+                Need help enabling JavaScript? 
+                <a href="https://www.enable-javascript.com/" style="color: #c4b5fd; text-decoration: underline;">
+                    Learn how here
+                </a>
+            </p>
+        </div>
+    </noscript>
+    
+    <!-- Loading screen (shown until React app initializes) -->
+    <div id="loading-screen" class="app-loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Transaction System</div>
+        <div class="loading-subtext">
+            Loading secure banking platform...
+        </div>
+        <div style="margin-top: 30px; font-size: 12px; opacity: 0.6;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+                <span>🔒</span>
+                <span>Bank-grade encryption</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span>⚡</span>
+                <span>Real-time processing</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Root element for React app -->
+    <div id="root"></div>
+    
+    <!-- Performance monitoring (optional) -->
+    <script>
+        // Remove loading screen when app loads
+        window.addEventListener('DOMContentLoaded', () => {
+            // This will be removed by React when it mounts
+            const loadingScreen = document.getElementById('loading-screen');
+            if (loadingScreen) {
+                // Add fade out animation
+                loadingScreen.style.transition = 'opacity 0.3s ease';
+                loadingScreen.style.opacity = '0';
+                
+                // Remove from DOM after animation
+                setTimeout(() => {
+                    if (loadingScreen.parentNode) {
+                        loadingScreen.parentNode.removeChild(loadingScreen);
+                    }
+                }, 300);
+            }
+        });
+        
+        // Performance monitoring
+        if ('performance' in window) {
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    const timing = performance.getEntriesByType('navigation')[0];
+                    if (timing) {
+                        console.log('Page load time:', timing.loadEventEnd - timing.startTime, 'ms');
+                    }
+                }, 0);
+            });
+        }
+        
+        // Service Worker registration
+        if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+        
+        // Error boundary for unhandled errors
+        window.addEventListener('error', (event) => {
+            console.error('Unhandled error:', event.error);
+            // Could send to error tracking service here
+        });
+        
+        // Handle offline/online status
+        window.addEventListener('offline', () => {
+            // Show offline notification
+            console.log('Application is offline');
+        });
+        
+        window.addEventListener('online', () => {
+            // Show online notification
+            console.log('Application is back online');
+        });
+    </script>
+</body>
+</html>

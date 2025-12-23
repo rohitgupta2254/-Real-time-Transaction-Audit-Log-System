@@ -1,0 +1,145 @@
+.balance-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.balance-header h2 {
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.balance-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.balance-amount {
+    margin-bottom: 30px;
+}
+
+.balance-amount h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0 0 10px 0;
+    font-family: 'Courier New', monospace;
+}
+
+.balance-trend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trend-up {
+    color: #10b981;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.trend-text {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.balance-details {
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.detail-item:not(:last-child) {
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-label {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.detail-value {
+    color: #1e293b;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #166534;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.balance-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.action-button {
+    flex: 1;
+    padding: 10px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-button:hover:not(:disabled) {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+}
+
+.action-button.primary {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    border-color: #3b82f6;
+    color: white;
+}
+
+.action-button.primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    border-color: #2563eb;
+}
+
+.action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .balance-amount h1 {
+        font-size: 28px;
+    }
+    
+    .balance-actions {
+        flex-direction: column;
+    }
+}
