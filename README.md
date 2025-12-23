@@ -113,3 +113,10 @@ Tables (see `database/schema.sql`):
 - **Secure**: JWT token management with automatic refresh
 
 
+
+## 🎥 Demo (Screen Recording)
+
+
+
+▶️ Watch demo video: https://drive.google.com/file/d/1WDEZDNUP0BogjeLLM17hqRPu2HVJ8rga/view?usp=sharing
+
