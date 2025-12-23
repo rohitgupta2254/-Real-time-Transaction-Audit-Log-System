@@ -130,9 +130,9 @@ const Login = () => {
                             Create Account
                         </Link>
                     </p>
-                    <p className="demo-credentials">
+                    {/* <p className="demo-credentials">
                         Demo: admin@example.com / password123
-                    </p>
+                    </p> */}
                 </div>
             </div>
         </div>

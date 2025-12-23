@@ -1,6 +1,7 @@
 const User = require('../models/user.model');
 const Account = require('../models/account.model');
 const { generateToken } = require('../utils/jwt.util');
+const { Op } = require('sequelize');
 const { v4: uuidv4 } = require('uuid');
 
 /**
@@ -38,7 +39,7 @@ exports.register = async (req, res, next) => {
         // Check if user already exists
         const existingUser = await User.findOne({
             where: {
-                [User.sequelize.Op.or]: [
+                [Op.or]: [
                     { email: email },
                     { username: username }
                 ]
